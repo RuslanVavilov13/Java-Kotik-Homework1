@@ -1,9 +1,8 @@
 package animals;
 
-public class Kotik {
+public class Kotik extends Carnivorous implements Voice {
     private String name;
     private String voice;
-    private int satiety;
     private double weight;
 
     private static int count;
@@ -12,7 +11,6 @@ public class Kotik {
 
     public Kotik() {
         count++;
-
     }
 
     public String getName() {
@@ -23,12 +21,9 @@ public class Kotik {
         return weight;
     }
 
+    @Override
     public String getVoice() {
         return voice;
-    }
-
-    public int getSatiety() {
-        return satiety;
     }
 
     public static int getCount() {
@@ -43,9 +38,6 @@ public class Kotik {
         this.voice = voice;
     }
 
-    public void setSatiety(int satiety) {
-        this.satiety = satiety;
-    }
 
     public void setWeight(double weight) {
         this.weight = weight;
@@ -54,7 +46,7 @@ public class Kotik {
     public Kotik(String name, String voice, int satiety, double weight) {
         this.name = name;
         this.voice = voice;
-        this.satiety = satiety;
+        setSatiety(satiety);
         this.weight = weight;
         count++;
 
@@ -62,12 +54,12 @@ public class Kotik {
     }
 
     public boolean play() {
-        if (satiety > 0) {
-            satiety--;
+        if (getSatiety() > 0) {
+            setSatiety(getSatiety() - 1);
             System.out.println("Котик поиграл");
             return true;
         } else {
-            satiety = 0;
+            setSatiety(0);
             System.out.println("Котик просит есть");
             return false;
         }
@@ -75,8 +67,8 @@ public class Kotik {
     }
 
     public boolean sleep() {
-        if (satiety > 0) {
-            satiety--;
+        if (getSatiety() > 0) {
+            setSatiety(getSatiety() - 1);
             System.out.println("Котик поспал");
             return true;
         } else {
@@ -87,8 +79,8 @@ public class Kotik {
     }
 
     public boolean wash() {
-        if (satiety > 0) {
-            satiety--;
+        if (getSatiety() > 0) {
+            setSatiety(getSatiety() - 1);
             System.out.println("Котик помылся");
             return true;
         } else {
@@ -99,8 +91,8 @@ public class Kotik {
     }
 
     public boolean walk() {
-        if (satiety > 0) {
-            satiety--;
+        if (getSatiety() > 0) {
+            setSatiety(getSatiety() - 1);
             System.out.println("Котик погулял");
             return true;
         } else {
@@ -111,8 +103,8 @@ public class Kotik {
     }
 
     public boolean hunt() {
-        if (satiety > 0) {
-            satiety--;
+        if (getSatiety() > 0) {
+            setSatiety(getSatiety() - 1);
             System.out.println("Котик поохотился");
             return true;
         } else {
@@ -123,11 +115,11 @@ public class Kotik {
     }
 
     public void eat(int amount) {
-        satiety += amount;
+        setSatiety(getSatiety() + amount);
     }
 
     public void eat(int amount, String nameEat) {
-        satiety += amount;
+        setSatiety(getSatiety() + amount);
         System.out.println("Котик съел" + " " + nameEat);
     }
 
